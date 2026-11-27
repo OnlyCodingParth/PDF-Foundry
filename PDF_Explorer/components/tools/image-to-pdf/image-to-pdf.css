@@ -1,0 +1,1420 @@
+/* ==========================================================================
+   Image to PDF Page Styles — Scoped under .imgtopdf-page
+   ========================================================================== */
+
+.imgtopdf-page {
+  min-height: 100vh;
+  background: #FFFCFC;
+  display: flex;
+  flex-direction: column;
+}
+
+.imgtopdf-main {
+  flex: 1;
+  padding-top: var(--nav-height, 68px);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION (Strictly separate section, no overlap)
+   -------------------------------------------------------------------------- */
+.imgtopdf-hero {
+  position: relative;
+  background: linear-gradient(135deg, #B71C1C 0%, #C62828 42%, #D32F2F 78%, #BA1A1A 100%);
+  padding: 40px 0 56px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.imgtopdf-breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.imgtopdf-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.imgtopdf-back-link:hover {
+  color: #FFFFFF;
+  transform: translateX(-3px);
+}
+
+.imgtopdf-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.imgtopdf-hero__left .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.imgtopdf-hero__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: #FFFFFF;
+  margin: 0 0 18px;
+}
+
+.imgtopdf-hero__desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+  margin: 0 0 28px;
+}
+
+.imgtopdf-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.imgtopdf-hero__btn-select {
+  background: #FFFFFF;
+  color: #B71C1C;
+  font-size: 0.98rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.imgtopdf-hero__btn-select:hover {
+  background: #FFF7F7;
+  transform: translateY(-1px);
+}
+
+.imgtopdf-hero__link-how {
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.imgtopdf-hero__link-how:hover {
+  opacity: 0.85;
+}
+
+/* Decorative Hero Vector Art */
+.imgtopdf-hero__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-hero-art {
+  position: relative;
+  width: 340px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-art-card {
+  position: absolute;
+  width: 74px;
+  height: 94px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-art-card--1 {
+  left: 10px;
+  top: 14px;
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+
+.imgtopdf-art-card--2 {
+  left: 36px;
+  top: 60px;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.imgtopdf-art-card--3 {
+  left: 20px;
+  bottom: 14px;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.imgtopdf-art-glyph {
+  color: #C91F2B;
+}
+
+.imgtopdf-art-arrow {
+  position: absolute;
+  left: 130px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.6rem;
+  z-index: 3;
+}
+
+.imgtopdf-art-doc {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 160px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.imgtopdf-art-tag {
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-family: Inter, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.imgtopdf-art-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.imgtopdf-art-lines span {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.imgtopdf-art-lines span:nth-child(1) { width: 85%; }
+.imgtopdf-art-lines span:nth-child(2) { width: 65%; }
+.imgtopdf-art-lines span:nth-child(3) { width: 75%; }
+.imgtopdf-art-lines span:nth-child(4) { width: 50%; }
+
+.imgtopdf-art-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C91F2B;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   2. WORKFLOW ILLUSTRATION SECTION (Immediately after Hero)
+   -------------------------------------------------------------------------- */
+.imgtopdf-workflow-section {
+  padding: 48px 0 24px;
+  background: #FFFCFC;
+}
+
+.imgtopdf-workflow-container {
+  width: 100%;
+  max-width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 20, 34, 0.12);
+  box-shadow: 0 10px 30px rgba(183, 28, 28, 0.05);
+  overflow: hidden;
+  background: #FFF9F9;
+}
+
+.imgtopdf-workflow-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   3. WORKSPACE SECTION & CARD (After Workflow)
+   -------------------------------------------------------------------------- */
+.imgtopdf-workspace-section {
+  position: relative;
+  z-index: 2;
+  padding: 24px 0 64px;
+  background: #FFFCFC;
+}
+
+.imgtopdf-workspace-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(183, 28, 28, 0.07), 0 4px 16px rgba(0, 0, 0, 0.03);
+  padding: 40px 36px;
+  overflow: hidden;
+}
+
+/* Dropzone */
+.imgtopdf-dropzone {
+  border: 2px dashed #FECACA;
+  border-radius: 14px;
+  background: #FFF9F9;
+  padding: 56px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.imgtopdf-dropzone:hover,
+.imgtopdf-dropzone:focus-visible,
+.imgtopdf-dropzone.is-drag-over {
+  border-color: #C91F2B;
+  background: #FFF1F1;
+}
+
+.imgtopdf-dropzone.has-error {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.imgtopdf-dropzone__content {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imgtopdf-dropzone__icon-disc {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #FECACA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.05);
+}
+
+.imgtopdf-dropzone__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.imgtopdf-dropzone__subtitle {
+  font-size: 0.98rem;
+  color: #52525B;
+  margin: 0 0 20px;
+}
+
+.imgtopdf-dropzone__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.imgtopdf-dropzone__btn:hover {
+  background: #A91422;
+  transform: translateY(-1px);
+}
+
+.imgtopdf-dropzone__supported {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #C91F2B;
+  margin: 0 0 4px;
+}
+
+.imgtopdf-dropzone__meta {
+  font-size: 0.8rem;
+  color: #71717A;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.imgtopdf-dropzone__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  color: #DC2626;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.imgtopdf-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  color: #DC2626;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.imgtopdf-error-dismiss {
+  background: none;
+  border: none;
+  color: #DC2626;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* --------------------------------------------------------------------------
+   4. IMAGE ARRANGEMENT GRID
+   -------------------------------------------------------------------------- */
+.imgtopdf-arrangement-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.imgtopdf-arrangement-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F4EAEA;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.imgtopdf-arrangement-header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.imgtopdf-arrangement-eyebrow,
+.imgtopdf-settings-eyebrow,
+.imgtopdf-preview-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #71717A;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.imgtopdf-arrangement-count {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #C91F2B;
+  background: #FFF1F1;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid #FECACA;
+}
+
+.imgtopdf-arrangement-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.imgtopdf-action-btn {
+  background: none;
+  border: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-btn-add {
+  color: #C91F2B;
+  background: #FFF1F1;
+  border: 1px solid #FECACA;
+}
+
+.imgtopdf-btn-add:hover {
+  background: #C91F2B;
+  color: #FFFFFF;
+}
+
+.imgtopdf-btn-clear {
+  color: #71717A;
+}
+
+.imgtopdf-btn-clear:hover {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+/* Grid */
+.imgtopdf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.imgtopdf-card {
+  background: #FFFFFF;
+  border: 1.5px solid #E4E4E7;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+.imgtopdf-card:hover {
+  border-color: #FECACA;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(183, 28, 28, 0.08);
+}
+
+.imgtopdf-card.has-error {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.imgtopdf-card.is-dragging {
+  opacity: 0.6;
+  transform: scale(0.96);
+  border-color: #C91F2B;
+}
+
+.imgtopdf-card__preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #F4F4F5;
+  border: 1px solid #E4E4E7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imgtopdf-card__placeholder {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #A1A1AA;
+}
+
+.imgtopdf-card__order-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.imgtopdf-card__drag-handle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #E4E4E7;
+  border-radius: 4px;
+  cursor: grab;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  color: #52525B;
+  touch-action: none;
+}
+
+.imgtopdf-card__drag-handle:active {
+  cursor: grabbing;
+}
+
+.imgtopdf-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.imgtopdf-card__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #18181B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.imgtopdf-card__meta {
+  font-size: 0.74rem;
+  color: #71717A;
+}
+
+.imgtopdf-card__error-msg {
+  font-size: 0.72rem;
+  color: #DC2626;
+  font-weight: 600;
+}
+
+.imgtopdf-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #F4EAEA;
+  padding-top: 6px;
+  margin-top: auto;
+}
+
+.imgtopdf-card__btn {
+  background: none;
+  border: none;
+  color: #71717A;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-card__btn:hover:not(:disabled) {
+  color: #18181B;
+  background: #F4F4F5;
+}
+
+.imgtopdf-card__btn:disabled {
+  color: #D4D4D8;
+  cursor: not-allowed;
+}
+
+.imgtopdf-card__btn.is-remove:hover {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+/* --------------------------------------------------------------------------
+   5. TWO-COLUMN: SETTINGS & LIVE PREVIEW
+   -------------------------------------------------------------------------- */
+.imgtopdf-columns-grid {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 32px;
+  align-items: start;
+  border-top: 1px solid #F4EAEA;
+  padding-top: 28px;
+}
+
+.imgtopdf-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.imgtopdf-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F4EAEA;
+}
+
+.imgtopdf-setting-group.is-disabled {
+  opacity: 0.65;
+}
+
+.imgtopdf-setting-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.imgtopdf-setting-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFF1F1;
+  border: 1px solid #FECACA;
+  color: #C91F2B;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-segmented-control {
+  display: flex;
+  background: #F4F4F5;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.imgtopdf-segmented-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #52525B;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.imgtopdf-segmented-btn:hover:not(:disabled) {
+  color: #18181B;
+}
+
+.imgtopdf-segmented-btn.is-active {
+  background: #FFFFFF;
+  color: #C91F2B;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.imgtopdf-segmented-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.imgtopdf-setting-helper {
+  font-size: 0.78rem;
+  color: #71717A;
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
+
+/* Right Column: Live PDF Preview */
+.imgtopdf-right-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.imgtopdf-preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.imgtopdf-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.imgtopdf-preview-caption {
+  font-size: 0.8rem;
+  color: #71717A;
+  margin: 0;
+}
+
+.imgtopdf-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 64px 20px;
+  background: #FFF9F9;
+  border: 1px dashed #FECACA;
+  border-radius: 12px;
+  color: #71717A;
+  font-size: 0.88rem;
+}
+
+.imgtopdf-preview-canvas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: #FFFDFC;
+  border: 1px solid #F4EAEA;
+  border-radius: 12px;
+}
+
+.imgtopdf-preview-page-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.imgtopdf-preview-page-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 190px;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.imgtopdf-preview-margin-guide {
+  position: absolute;
+  border: 1px dashed rgba(201, 31, 43, 0.28);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.imgtopdf-preview-content-box {
+  position: absolute;
+}
+
+.imgtopdf-preview-content-box.is-clipped {
+  overflow: hidden;
+}
+
+.imgtopdf-preview-img {
+  display: block;
+}
+
+.imgtopdf-preview-page-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #71717A;
+}
+
+.imgtopdf-preview-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.imgtopdf-pagination-btn {
+  background: #FFFFFF;
+  border: 1px solid #D4D4D8;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #52525B;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-pagination-btn:hover:not(:disabled) {
+  border-color: #C91F2B;
+  color: #C91F2B;
+}
+
+.imgtopdf-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.imgtopdf-pagination-info {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #52525B;
+}
+
+/* --------------------------------------------------------------------------
+   6. SUMMARY & CREATE ACTION
+   -------------------------------------------------------------------------- */
+.imgtopdf-create-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #F4EAEA;
+}
+
+.imgtopdf-create-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: #52525B;
+}
+
+.imgtopdf-create-note {
+  font-size: 0.8rem;
+  color: #71717A;
+  font-style: italic;
+}
+
+.imgtopdf-btn-create-pdf {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-btn-create-pdf:hover:not(:disabled) {
+  background: #A91422;
+  transform: translateY(-1px);
+}
+
+.imgtopdf-btn-create-pdf:disabled {
+  background: #E4E4E7;
+  color: #A1A1AA;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   7. PROGRESS CARD
+   -------------------------------------------------------------------------- */
+.imgtopdf-progress-card {
+  padding: 24px;
+  background: #FFF9F9;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  box-shadow: 0 8px 24px rgba(183, 28, 28, 0.04);
+}
+
+.imgtopdf-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.imgtopdf-progress-header__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.imgtopdf-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #FEE2E2;
+  border-top-color: #C91F2B;
+  border-radius: 50%;
+  animation: imgtopdf-spin 0.8s linear infinite;
+}
+
+@keyframes imgtopdf-spin {
+  to { transform: rotate(360deg); }
+}
+
+.imgtopdf-progress-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0;
+}
+
+.imgtopdf-progress-percent {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #C91F2B;
+}
+
+.imgtopdf-progress-bar-track {
+  height: 8px;
+  background: #FEE2E2;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.imgtopdf-progress-bar-fill {
+  height: 100%;
+  background: #C91F2B;
+  border-radius: 4px;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imgtopdf-progress-bar-fill.is-indeterminate {
+  width: 40%;
+  animation: imgtopdf-indeterminate 1.4s infinite ease-in-out;
+}
+
+@keyframes imgtopdf-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.imgtopdf-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.imgtopdf-progress-status {
+  font-size: 0.88rem;
+  color: #52525B;
+}
+
+.imgtopdf-cancel-btn {
+  background: none;
+  border: 1px solid #D4D4D8;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #52525B;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-cancel-btn:hover {
+  background: #FFFFFF;
+  color: #18181B;
+  border-color: #A1A1AA;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESULT CARD
+   -------------------------------------------------------------------------- */
+.imgtopdf-result-card {
+  padding: 28px;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+  box-shadow: 0 10px 30px rgba(21, 128, 61, 0.05);
+}
+
+.imgtopdf-result-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #15803D;
+}
+
+.imgtopdf-result-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #15803D;
+  margin: 0;
+  outline: none;
+}
+
+.imgtopdf-result-content-grid {
+  display: grid;
+  grid-template-columns: 0.3fr 0.7fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.imgtopdf-result-preview-col {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1.414;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #BBF7D0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgtopdf-result-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.imgtopdf-result-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #71717A;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.imgtopdf-result-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.imgtopdf-result-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.imgtopdf-result-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.imgtopdf-filename-input {
+  flex: 1;
+  max-width: 320px;
+  padding: 6px 10px;
+  border: 1px solid #D4D4D8;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #18181B;
+  background: #FFFFFF;
+}
+
+.imgtopdf-result-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #52525B;
+}
+
+.imgtopdf-stat-dot {
+  color: #A1A1AA;
+}
+
+.imgtopdf-result-note {
+  font-size: 0.8rem;
+  color: #71717A;
+  font-style: italic;
+  margin: 0;
+}
+
+.imgtopdf-result-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.imgtopdf-primary-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.96rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-primary-download-btn:hover {
+  background: #A91422;
+  transform: translateY(-1px);
+}
+
+.imgtopdf-outline-btn {
+  background: #FFFFFF;
+  border: 1.5px solid #C91F2B;
+  color: #C91F2B;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.imgtopdf-outline-btn:hover {
+  background: #FFF1F1;
+}
+
+.imgtopdf-text-action-link {
+  background: none;
+  border: none;
+  color: #71717A;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.15s ease;
+}
+
+.imgtopdf-text-action-link:hover {
+  color: #18181B;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   9. HOW TO CONVERT SECTION (After Workspace)
+   -------------------------------------------------------------------------- */
+.imgtopdf-how-section {
+  padding: 40px 0 96px;
+  background: #FFFCFC;
+}
+
+.imgtopdf-how-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 16px;
+  padding: 48px 32px;
+  box-shadow: 0 16px 36px rgba(183, 28, 28, 0.04);
+}
+
+.imgtopdf-how__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(2.0rem, 3.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #18181B;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.imgtopdf-how__subtitle {
+  font-size: 1.02rem;
+  color: #52525B;
+  text-align: center;
+  margin: 0 0 52px;
+}
+
+.imgtopdf-how__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.imgtopdf-how__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.imgtopdf-how__disc {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFF1F1;
+  border: 1.5px solid #FECACA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.imgtopdf-how__badge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.3);
+}
+
+.imgtopdf-how__step-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.imgtopdf-how__step-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #52525B;
+  margin: 0;
+  max-width: 240px;
+}
+
+.imgtopdf-how__connector {
+  position: absolute;
+  top: 34px;
+  right: -16px;
+  color: #FECACA;
+  font-size: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS (1024, 768, 640, 390, 360)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .imgtopdf-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imgtopdf-hero__right {
+    display: none;
+  }
+
+  .imgtopdf-hero {
+    padding-bottom: 48px;
+  }
+
+  .imgtopdf-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .imgtopdf-columns-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .imgtopdf-result-content-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .imgtopdf-how__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 24px;
+  }
+
+  .imgtopdf-how__connector {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .imgtopdf-workspace-card {
+    padding: 24px 18px;
+  }
+
+  .imgtopdf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .imgtopdf-preview-canvas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imgtopdf-how-card {
+    padding: 32px 20px;
+  }
+
+  .imgtopdf-how__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imgtopdf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imgtopdf-hero__title {
+    font-size: 1.95rem;
+  }
+
+  .imgtopdf-workspace-card {
+    padding: 20px 14px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .imgtopdf-back-link,
+  .imgtopdf-dropzone,
+  .imgtopdf-dropzone__btn,
+  .imgtopdf-btn-create-pdf,
+  .imgtopdf-primary-download-btn,
+  .imgtopdf-outline-btn,
+  .imgtopdf-card {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .imgtopdf-spinner {
+    animation-duration: 2s !important;
+  }
+
+  .imgtopdf-progress-bar-fill.is-indeterminate {
+    animation-duration: 3s !important;
+  }
+}

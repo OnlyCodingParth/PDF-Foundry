@@ -1,0 +1,1078 @@
+/* ==========================================================================
+   PDF Compressor Page Styles — Scoped to .compressor-page
+   ========================================================================== */
+
+.compressor-page {
+  min-height: 100vh;
+  background: var(--pf-white, #FFFCFC);
+  display: flex;
+  flex-direction: column;
+}
+
+.compressor-main {
+  flex: 1;
+  padding-top: var(--nav-height, 68px);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION
+   -------------------------------------------------------------------------- */
+.compressor-hero {
+  position: relative;
+  background: linear-gradient(135deg, #B71C1C 0%, #C62828 42%, #D32F2F 78%, #BA1A1A 100%);
+  padding: 40px 0 56px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.compressor-breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.compressor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.compressor-back-link:hover {
+  color: #FFFFFF;
+  transform: translateX(-3px);
+}
+
+.compressor-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.compressor-hero__left .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.compressor-hero__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: #FFFFFF;
+  margin: 0 0 18px;
+}
+
+.compressor-hero__desc {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+  margin: 0 0 28px;
+}
+
+.compressor-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.compressor-hero__btn-select {
+  font-size: 1.0rem;
+}
+
+/* Glass-style Decorative Hero Graphic */
+.compressor-hero__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compressor-glass-art {
+  position: relative;
+  width: 320px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compressor-glass-card {
+  position: absolute;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.compressor-glass-card--large {
+  left: 20px;
+  top: 15px;
+  width: 155px;
+  height: 195px;
+  z-index: 1;
+}
+
+.compressor-glass-sheet {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 8px;
+  height: 100%;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.compressor-glass-tag {
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-family: Inter, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  padding: 6px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+.compressor-glass-lines {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compressor-glass-lines span {
+  height: 4px;
+  background: #EAE6E6;
+  border-radius: 2px;
+  width: 100%;
+}
+
+.compressor-glass-arrow-wrap {
+  position: absolute;
+  left: 175px;
+  top: 25px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.compressor-glass-badge {
+  background: rgba(255, 255, 255, 0.95);
+  color: #C91F2B;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.compressor-glass-arrow {
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.compressor-glass-card--small {
+  right: 15px;
+  bottom: 20px;
+  width: 110px;
+  height: 135px;
+  z-index: 2;
+}
+
+.compressor-glass-sheet--small {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 10px 8px;
+}
+
+.compressor-glass-tag--compact {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+
+.compressor-glass-lines--compact span {
+  height: 3px;
+  gap: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   2. WORKFLOW ILLUSTRATION SECTION
+   -------------------------------------------------------------------------- */
+.compressor-workflow-section {
+  padding: 48px 0 24px;
+  background: var(--pf-white, #FFFCFC);
+}
+
+.compressor-workflow-container {
+  width: 100%;
+  max-width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 20, 34, 0.12);
+  box-shadow: 0 10px 30px rgba(183, 28, 28, 0.05);
+  overflow: hidden;
+  background: #FFF9F9;
+}
+
+.compressor-workflow-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   3. WORKSPACE SECTION
+   -------------------------------------------------------------------------- */
+.compressor-workspace-section {
+  padding: 24px 0 64px;
+  background: var(--pf-white, #FFFCFC);
+}
+
+.compressor-workspace-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(183, 28, 28, 0.07), 0 4px 16px rgba(0, 0, 0, 0.03);
+  padding: 40px 36px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dropzone (Empty State) */
+.compressor-dropzone {
+  border: 2px dashed rgba(201, 31, 43, 0.35);
+  border-radius: 14px;
+  padding: 48px 24px 40px;
+  text-align: center;
+  background: #FFFBFB;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compressor-dropzone:hover,
+.compressor-dropzone.is-dragover {
+  border-color: #C91F2B;
+  border-style: solid;
+  background: #FFF1F1;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201, 31, 43, 0.08);
+}
+
+.compressor-dropzone:focus-visible {
+  outline: 2px solid #C91F2B;
+  outline-offset: 3px;
+}
+
+.compressor-dropzone__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #C91F2B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border: 1px solid #FEE2E2;
+  box-shadow: 0 8px 20px rgba(201, 31, 43, 0.09);
+}
+
+.compressor-dropzone__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 16px;
+}
+
+.compressor-dropzone__btn {
+  margin-bottom: 14px;
+}
+
+.compressor-dropzone__limits {
+  font-size: 0.85rem;
+  color: #71717A;
+  margin: 0 0 14px;
+}
+
+.compressor-dropzone__privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #71717A;
+  margin: 0;
+}
+
+/* File Selected Row */
+.compressor-selected-view {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.compressor-file-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #FFFBFB;
+  border: 1px solid #FEE2E2;
+  border-radius: 12px;
+}
+
+.compressor-file-thumb {
+  width: 52px;
+  height: 68px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #F4EAEA;
+  border: 1px solid #E4DADA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.compressor-file-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compressor-file-thumb__placeholder {
+  color: #C91F2B;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.compressor-file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.compressor-file-name {
+  display: block;
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #18181B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.compressor-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #71717A;
+  font-weight: 600;
+}
+
+.compressor-file-meta__dot {
+  color: #D4D4D8;
+}
+
+.compressor-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compressor-file-actions__sep {
+  color: #E4DADA;
+}
+
+.compressor-btn-link {
+  background: none;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #C91F2B;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.compressor-btn-link:hover {
+  color: #A91422;
+  text-decoration: underline;
+}
+
+.compressor-btn-link--danger {
+  color: #71717A;
+}
+
+.compressor-btn-link--danger:hover {
+  color: #DC2626;
+}
+
+/* Compression Level Custom Select */
+.compression-select-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compression-select-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0;
+}
+
+.compression-select-dropdown-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.compression-select-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border: 1.5px solid #EAE6E6;
+  border-radius: 10px;
+  font-family: Inter, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.compression-select-button:hover {
+  border-color: rgba(201, 31, 43, 0.4);
+}
+
+.compression-select-button:focus-visible,
+.compression-select-button.is-open {
+  outline: none;
+  border-color: #C91F2B;
+  box-shadow: 0 0 0 3px rgba(201, 31, 43, 0.15);
+}
+
+.compression-select-button__text {
+  font-size: 0.95rem;
+  color: #18181B;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compression-recommended-badge {
+  background: #FFF1F1;
+  color: #C91F2B;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(201, 31, 43, 0.22);
+}
+
+.compression-select-button__arrow {
+  font-size: 1.1rem;
+  color: #71717A;
+  margin-left: 8px;
+}
+
+.compression-select-listbox {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #FFFFFF;
+  border: 1.5px solid #FEE2E2;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(183, 28, 28, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  padding: 8px;
+  list-style: none;
+  margin: 0;
+}
+
+.compression-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.compression-select-option.is-highlighted {
+  background: #FFF1F1;
+}
+
+.compression-select-option.is-selected {
+  background: #FEF2F2;
+  font-weight: 700;
+}
+
+.compression-option-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: #18181B;
+}
+
+.compression-option-check {
+  color: #C91F2B;
+  font-weight: 900;
+  font-size: 1.0rem;
+}
+
+.compression-select-notes {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compression-helper-text {
+  font-size: 0.85rem;
+  color: #71717A;
+  margin: 0;
+}
+
+.compression-level-note {
+  font-size: 0.85rem;
+  color: #C91F2B;
+  font-weight: 600;
+  margin: 0;
+}
+
+.compressor-controls-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.compressor-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-radius: 8px;
+  color: #991B1B;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.compressor-btn-submit {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 14px 24px;
+}
+
+/* Processing View */
+.compressor-processing-view {
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.compressor-processing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.compressor-processing-spinner-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.compressor-spinner {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #FEE2E2;
+  border-top-color: #C91F2B;
+  border-radius: 50%;
+  animation: compressor-spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes compressor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.compressor-processing-pct {
+  font-family: Inter, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #C91F2B;
+}
+
+.compressor-processing-title {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.compressor-processing-status {
+  font-size: 0.95rem;
+  color: #52525B;
+  margin: 0 0 20px;
+  min-height: 24px;
+}
+
+.compressor-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #F4EAEA;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.compressor-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #C91F2B, #E45B63);
+  border-radius: 9999px;
+  transition: width 0.25s ease;
+}
+
+.compressor-progress-bar--indeterminate {
+  width: 40% !important;
+  animation: compressor-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes compressor-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.compressor-btn-cancel {
+  background: none;
+  border: 1px solid #EAE6E6;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #52525B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.compressor-btn-cancel:hover {
+  border-color: #DC2626;
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+/* Result Panel */
+.compressor-result {
+  width: 100%;
+}
+
+.compressor-success-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.compressor-success-card__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 28px;
+  background: #F0FDF4;
+  border: 1.5px solid #BBF7D0;
+  border-radius: 14px;
+}
+
+.compressor-success-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compressor-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.compressor-stat-label {
+  font-weight: 600;
+}
+
+.compressor-stat-val {
+  font-weight: 700;
+  color: #111827;
+}
+
+.compressor-stat-val--highlight {
+  color: #15803D;
+  font-weight: 800;
+}
+
+.compressor-reduction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #DCFCE7;
+  color: #15803D;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.compressor-reduction-bar {
+  width: 100%;
+  height: 6px;
+  background: #DCFCE7;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.compressor-reduction-bar__fill {
+  height: 100%;
+  background: #15803D;
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+
+.compressor-success-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.compressor-btn-download {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 14px 20px;
+}
+
+.compressor-download-filename {
+  font-size: 0.8rem;
+  color: #6B7280;
+  font-weight: 600;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compressor-raster-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #92400E;
+  background: #FEF3C7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.compressor-success-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.compressor-footer-dot {
+  color: #D4D4D8;
+}
+
+/* Not Smaller State */
+.compressor-not-smaller-card {
+  text-align: center;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compressor-not-smaller__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FFF1F1;
+  color: #C91F2B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.compressor-not-smaller__title {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.compressor-not-smaller__desc {
+  font-size: 0.98rem;
+  color: #52525B;
+  max-width: 440px;
+  margin: 0 0 24px;
+}
+
+.compressor-not-smaller__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.compressor-btn-strong {
+  font-size: 0.95rem;
+}
+
+.compressor-btn-outline {
+  background: #FFFFFF;
+  border: 1px solid #EAE6E6;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #52525B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.compressor-btn-outline:hover {
+  border-color: #C91F2B;
+  color: #C91F2B;
+  background: #FFF8F8;
+}
+
+/* Error Card */
+.compressor-error-card {
+  text-align: center;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compressor-error-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #FEF2F2;
+  color: #DC2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.compressor-error-title {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.compressor-error-message {
+  font-size: 0.95rem;
+  color: #991B1B;
+  max-width: 440px;
+  margin: 0 0 24px;
+}
+
+.compressor-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.compressor-btn-retry {
+  font-size: 0.95rem;
+}
+
+.compressor-btn-select-alt {
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. HOW TO COMPRESS SECTION
+   -------------------------------------------------------------------------- */
+.compressor-how-section {
+  padding: 64px 0 72px;
+  background: var(--pf-blush, #FFF1F1);
+  border-top: 1px solid rgba(169, 20, 34, 0.08);
+}
+
+.compressor-how__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(2.0rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #18181B;
+  text-align: center;
+  margin: 0 0 48px;
+}
+
+.compressor-how__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.compressor-how__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.compressor-how__num {
+  font-family: Georgia, serif;
+  font-size: 3.0rem;
+  font-weight: 700;
+  color: #C91F2B;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.compressor-how__text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #27272A;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .compressor-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .compressor-hero__right {
+    order: 2;
+    justify-content: flex-start;
+  }
+  .compressor-how__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .compressor-hero {
+    padding: 28px 0 40px;
+  }
+  .compressor-hero__title {
+    font-size: 2.2rem;
+  }
+  .compressor-hero__desc {
+    font-size: 1.0rem;
+  }
+  .compressor-glass-art {
+    width: 280px;
+    height: 190px;
+    transform: scale(0.9);
+    transform-origin: left center;
+  }
+  .compressor-workspace-card {
+    padding: 24px 18px;
+  }
+  .compressor-success-card__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px 16px;
+  }
+  .compressor-file-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .compressor-file-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .compressor-how__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .compressor-spinner {
+    animation: none !important;
+  }
+  .compressor-progress-bar--indeterminate {
+    animation: none !important;
+  }
+  .compressor-back-link,
+  .compressor-dropzone,
+  .compressor-workspace-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}

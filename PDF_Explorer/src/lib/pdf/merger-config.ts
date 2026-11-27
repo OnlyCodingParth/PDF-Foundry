@@ -1,0 +1,9 @@
+export const MERGER_CONFIG = {
+  MIN_FILES: 2,
+  MAX_FILES: 25,
+  MAX_FILE_BYTES: 100 * 1024 * 1024, // 100 MB
+  MAX_FILE_MB: 100,
+  MAX_TOTAL_BYTES: 300 * 1024 * 1024, // 300 MB
+  MAX_TOTAL_MB: 300,
+  DEFAULT_FILENAME: "Merged-Document.pdf",
+} as const

@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   PDF Merger Page Styles — Scoped to .merger-page
+   ========================================================================== */
+
+.merger-page {
+  min-height: 100vh;
+  background: var(--pf-white, #FFFCFC);
+  display: flex;
+  flex-direction: column;
+}
+
+.merger-main {
+  flex: 1;
+  padding-top: var(--nav-height, 68px);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO SECTION
+   -------------------------------------------------------------------------- */
+.merger-hero {
+  position: relative;
+  background: linear-gradient(135deg, #B71C1C 0%, #C62828 42%, #D32F2F 78%, #BA1A1A 100%);
+  padding: 40px 0 56px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.merger-breadcrumbs {
+  margin-bottom: 24px;
+}
+
+.merger-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.merger-back-link:hover {
+  color: #FFFFFF;
+  transform: translateX(-3px);
+}
+
+.merger-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.merger-hero__left .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.merger-hero__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: #FFFFFF;
+  margin: 0 0 18px;
+}
+
+.merger-hero__desc {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+  margin: 0 0 28px;
+}
+
+.merger-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.merger-hero__btn-select {
+  font-size: 1.0rem;
+}
+
+/* Hero Art — Converging Docs Graphic */
+.merger-hero__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.merger-hero-art {
+  position: relative;
+  width: 320px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Individual doc cards */
+.merger-art-doc {
+  position: absolute;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Inner white sheet */
+.merger-art-doc__sheet {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Input doc 1 — left-top */
+.merger-art-doc--in1 {
+  left: 4px;
+  top: 10px;
+  width: 108px;
+  height: 136px;
+  z-index: 1;
+  transform: rotate(-6deg);
+}
+
+/* Input doc 2 — left-center */
+.merger-art-doc--in2 {
+  left: 24px;
+  top: 60px;
+  width: 100px;
+  height: 126px;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+
+/* Input doc 3 — left-bottom */
+.merger-art-doc--in3 {
+  left: 10px;
+  bottom: 10px;
+  width: 94px;
+  height: 112px;
+  z-index: 1;
+  transform: rotate(3deg);
+}
+
+/* Output doc — right, prominent */
+.merger-art-doc--out {
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 130px;
+  height: 168px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* PDF tag chip */
+.merger-art-doc__tag {
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-family: Inter, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+
+/* Placeholder text lines */
+.merger-art-doc__lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.merger-art-doc__lines span {
+  height: 3px;
+  background: rgba(169, 20, 34, 0.18);
+  border-radius: 2px;
+  width: 100%;
+}
+
+.merger-art-doc__lines span:nth-child(2) { width: 80%; }
+.merger-art-doc__lines span:nth-child(3) { width: 65%; }
+.merger-art-doc__lines span:nth-child(4) { width: 90%; }
+.merger-art-doc__lines span:nth-child(5) { width: 72%; }
+
+/* Arrow between docs */
+.merger-art-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.merger-art-arrow__badge {
+  background: rgba(255, 255, 255, 0.95);
+  color: #C91F2B;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.merger-art-arrow__icon {
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   2. WORKFLOW ILLUSTRATION SECTION
+   -------------------------------------------------------------------------- */
+.merger-workflow-section {
+  padding: 48px 0 24px;
+  background: var(--pf-white, #FFFCFC);
+}
+
+.merger-workflow-container {
+  width: 100%;
+  max-width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 20, 34, 0.12);
+  box-shadow: 0 10px 30px rgba(183, 28, 28, 0.05);
+  overflow: hidden;
+  background: #FFF9F9;
+}
+
+.merger-workflow-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   3. WORKSPACE SECTION
+   -------------------------------------------------------------------------- */
+.merger-workspace-section {
+  padding: 24px 0 64px;
+  background: var(--pf-white, #FFFCFC);
+}
+
+.merger-workspace-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px rgba(183, 28, 28, 0.07), 0 4px 16px rgba(0, 0, 0, 0.03);
+  padding: 40px 36px;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.merger-workspace-card.is-dragover {
+  border-color: #C91F2B;
+  border-style: solid;
+  box-shadow: 0 24px 56px rgba(183, 28, 28, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   WORKSPACE HEADER
+   -------------------------------------------------------------------------- */
+.merger-workspace-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.merger-workspace-title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+  letter-spacing: -0.025em;
+}
+
+.merger-workspace-sub {
+  font-size: 0.95rem;
+  color: #71717A;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   ERROR BANNER
+   -------------------------------------------------------------------------- */
+.merger-workspace-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-radius: 10px;
+  color: #991B1B;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.merger-workspace-error-banner p {
+  flex: 1;
+  margin: 0;
+}
+
+.merger-error-banner-close {
+  background: none;
+  border: none;
+  color: #991B1B;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0 2px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.merger-error-banner-close:hover {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   DROPZONE (EMPTY STATE)
+   -------------------------------------------------------------------------- */
+.merger-dropzone {
+  border: 2px dashed rgba(201, 31, 43, 0.35);
+  border-radius: 14px;
+  padding: 56px 24px 48px;
+  text-align: center;
+  background: #FFFBFB;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.merger-dropzone:hover,
+.merger-dropzone.is-dragover {
+  border-color: #C91F2B;
+  border-style: solid;
+  background: #FFF1F1;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201, 31, 43, 0.08);
+}
+
+.merger-dropzone__icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #C91F2B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 1px solid #FEE2E2;
+  box-shadow: 0 8px 20px rgba(201, 31, 43, 0.09);
+}
+
+.merger-dropzone__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.merger-dropzone__sub {
+  font-size: 0.9rem;
+  color: #71717A;
+  margin: 0 0 20px;
+}
+
+.merger-dropzone__btn {
+  margin-bottom: 14px;
+}
+
+.merger-dropzone__limits {
+  font-size: 0.82rem;
+  color: #71717A;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   SUMMARY ROW (file count + controls)
+   -------------------------------------------------------------------------- */
+.merger-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.merger-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.merger-summary-count {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.merger-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.merger-btn-add-more {
+  background: none;
+  border: none;
+  color: #C91F2B;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.merger-btn-add-more:hover {
+  background: #FFF1F1;
+  color: #A91422;
+}
+
+/* --------------------------------------------------------------------------
+   SORT MENU
+   -------------------------------------------------------------------------- */
+.merger-sort-menu-wrap {
+  position: relative;
+}
+
+.merger-sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1.5px solid #EAE6E6;
+  border-radius: 8px;
+  color: #18181B;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.merger-sort-btn:hover {
+  border-color: rgba(201, 31, 43, 0.4);
+}
+
+.merger-sort-btn:focus-visible {
+  outline: 2px solid #C91F2B;
+  outline-offset: 2px;
+}
+
+.merger-sort-chevron {
+  font-size: 0.75rem;
+  color: #71717A;
+  transition: transform 0.18s ease;
+}
+
+.merger-sort-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.merger-sort-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 50;
+  min-width: 160px;
+  background: #FFFFFF;
+  border: 1.5px solid #FEE2E2;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(183, 28, 28, 0.1), 0 4px 10px rgba(0, 0, 0, 0.06);
+  padding: 6px;
+  list-style: none;
+  margin: 0;
+}
+
+.merger-sort-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #18181B;
+  transition: background 0.13s ease;
+}
+
+.merger-sort-item:hover,
+.merger-sort-item[aria-selected="true"] {
+  background: #FFF1F1;
+  color: #C91F2B;
+}
+
+.merger-btn-clear-all {
+  background: none;
+  border: none;
+  color: #71717A;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.merger-btn-clear-all:hover {
+  color: #DC2626;
+  background: #FFF1F1;
+}
+
+/* --------------------------------------------------------------------------
+   FILE GRID
+   -------------------------------------------------------------------------- */
+.merger-file-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   FILE CARD
+   -------------------------------------------------------------------------- */
+.merger-file-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.merger-file-card:hover {
+  box-shadow: 0 8px 24px rgba(183, 28, 28, 0.1);
+}
+
+.merger-file-card--invalid {
+  border-color: #FCA5A5;
+  background: #FFF5F5;
+}
+
+.merger-file-card--dragging {
+  transform: scale(1.03);
+  border-color: #C91F2B;
+  box-shadow: 0 16px 40px rgba(201, 31, 43, 0.22);
+  opacity: 0.9;
+  z-index: 100;
+}
+
+/* Thumbnail wrapper */
+.merger-card-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #F4EAEA;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.merger-card-drag-handle {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(169, 20, 34, 0.18);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  color: #71717A;
+}
+
+.merger-card-drag-handle:hover {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  color: #C91F2B;
+}
+
+.merger-card-drag-handle:active {
+  cursor: grabbing;
+}
+
+.merger-card-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.merger-card-thumb__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.merger-card-thumb__pdf-tag {
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.merger-card-thumb__doc-lines {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.merger-card-thumb__doc-lines span {
+  height: 3px;
+  background: rgba(169, 20, 34, 0.2);
+  border-radius: 2px;
+  width: 100%;
+}
+
+.merger-card-thumb__doc-lines span:nth-child(2) { width: 75%; }
+.merger-card-thumb__doc-lines span:nth-child(3) { width: 55%; }
+.merger-card-thumb__doc-lines span:nth-child(4) { width: 85%; }
+
+/* Order badge — bottom-right of thumb */
+.merger-card-order-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #C91F2B;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  line-height: 1;
+}
+
+/* Card details area */
+.merger-card-details {
+  padding: 10px 10px 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.merger-card-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #18181B;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.merger-card-meta {
+  font-size: 0.75rem;
+  color: #71717A;
+  font-weight: 500;
+}
+
+.merger-card-meta-secondary {
+  font-size: 0.72rem;
+  color: #A1A1AA;
+}
+
+.merger-card-error-text {
+  font-size: 0.75rem;
+  color: #C91F2B;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.merger-card-duplicate-notice {
+  font-size: 0.72rem;
+  color: #D97706;
+  font-weight: 600;
+  background: #FFFBEB;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* Card bottom actions */
+.merger-card-bottom-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 8px;
+  margin-top: auto;
+}
+
+.merger-card-move-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.merger-card-btn-move {
+  background: #FFFFFF;
+  border: 1px solid #EAE6E6;
+  border-radius: 5px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71717A;
+  font-size: 0.75rem;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  padding: 0;
+}
+
+.merger-card-btn-move:hover:not(:disabled) {
+  border-color: #C91F2B;
+  color: #C91F2B;
+  background: #FFF1F1;
+}
+
+.merger-card-btn-move:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.merger-card-btn-remove {
+  background: none;
+  border: none;
+  color: #A1A1AA;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px;
+  border-radius: 5px;
+  line-height: 1;
+  transition: color 0.15s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.merger-card-btn-remove:hover {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+/* --------------------------------------------------------------------------
+   MERGE ACTION AREA
+   -------------------------------------------------------------------------- */
+.merger-action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.merger-btn-merge {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px 32px;
+  background: #C91F2B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-family: Inter, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  letter-spacing: 0.01em;
+}
+
+.merger-btn-merge:hover:not(:disabled) {
+  background: #A91422;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(201, 31, 43, 0.3);
+}
+
+.merger-btn-merge:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.merger-btn-merge:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.merger-order-hint {
+  font-size: 0.82rem;
+  color: #A1A1AA;
+  text-align: center;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   PROCESSING VIEW
+   -------------------------------------------------------------------------- */
+.merger-processing-view {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.merger-processing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.merger-processing-spinner-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.merger-spinner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid rgba(201, 31, 43, 0.15);
+  border-top-color: #C91F2B;
+  animation: merger-spin 0.9s linear infinite;
+}
+
+@keyframes merger-spin {
+  to { transform: rotate(360deg); }
+}
+
+.merger-processing-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #C91F2B;
+}
+
+.merger-processing-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0;
+}
+
+.merger-processing-status {
+  font-size: 0.88rem;
+  color: #71717A;
+  margin: 0;
+}
+
+.merger-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #EAE6E6;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.merger-progress-bar {
+  height: 100%;
+  background: #C91F2B;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.merger-btn-cancel {
+  background: none;
+  border: 1.5px solid #EAE6E6;
+  border-radius: 8px;
+  color: #71717A;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 20px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.merger-btn-cancel:hover {
+  border-color: #DC2626;
+  color: #DC2626;
+}
+
+/* --------------------------------------------------------------------------
+   RESULT VIEW
+   -------------------------------------------------------------------------- */
+.merger-result-view {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.merger-success-card {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px 28px;
+  border: 1px solid #BBF7D0;
+  border-radius: 16px;
+  background: #F0FDF4;
+}
+
+.merger-success-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.merger-success-thumb-wrap {
+  position: relative;
+  width: 90px;
+  height: 116px;
+}
+
+.merger-success-check-badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F0FDF4;
+  border: 2px solid #BBF7D0;
+  color: #15803D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  z-index: 5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.merger-success-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #BBF7D0;
+}
+
+.merger-success-thumb__placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #DCFCE7;
+  border: 1px solid #BBF7D0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+}
+
+.merger-success-thumb__tag {
+  background: #15803D;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.merger-success-thumb__lines {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.merger-success-thumb__lines span {
+  height: 2px;
+  background: rgba(21, 128, 61, 0.25);
+  border-radius: 2px;
+}
+
+.merger-success-thumb__lines span:nth-child(2) { width: 80%; }
+.merger-success-thumb__lines span:nth-child(3) { width: 60%; }
+
+.merger-success-badge-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #15803D;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.merger-success-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.merger-success-filename-wrap {
+  text-align: center;
+  width: 100%;
+}
+
+.merger-success-filename-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #15803D;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 4px;
+}
+
+.merger-success-filename-input {
+  width: 100%;
+  text-align: center;
+  font-family: Inter, sans-serif;
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #18181B;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: transparent;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.merger-success-filename-input:hover {
+  border-color: rgba(21, 128, 61, 0.3);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.merger-success-filename-input:focus {
+  outline: none;
+  border-color: #15803D;
+  background: #FFFFFF;
+}
+
+.merger-success-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #15803D;
+  font-weight: 600;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.merger-success-meta__dot {
+  color: #86EFAC;
+}
+
+.merger-btn-download {
+  width: 100%;
+  max-width: 300px;
+  padding: 14px 28px;
+  background: #C91F2B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-family: Inter, sans-serif;
+  font-size: 1.0rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.merger-btn-download:hover {
+  background: #A91422;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(201, 31, 43, 0.3);
+}
+
+.merger-success-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.merger-link-edit,
+.merger-link-reset {
+  background: none;
+  border: none;
+  color: #15803D;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.merger-link-edit:hover { color: #166534; }
+.merger-link-reset:hover { color: #C91F2B; }
+
+.merger-links-dot {
+  color: #86EFAC;
+  font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   ERROR VIEW (processing failed)
+   -------------------------------------------------------------------------- */
+.merger-error-view {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.merger-error-card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 28px;
+  border: 1px solid #FCA5A5;
+  border-radius: 16px;
+  background: #FEF2F2;
+  text-align: center;
+}
+
+.merger-error-icon {
+  font-size: 2.4rem;
+}
+
+.merger-error-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #991B1B;
+  margin: 0;
+}
+
+.merger-error-desc {
+  font-size: 0.9rem;
+  color: #7F1D1D;
+  margin: 0;
+}
+
+.merger-error-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.merger-btn-retry,
+.merger-btn-choose-diff {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: Inter, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.merger-btn-retry {
+  background: #C91F2B;
+  color: #FFFFFF;
+  border: none;
+}
+
+.merger-btn-retry:hover {
+  background: #A91422;
+}
+
+.merger-btn-choose-diff {
+  background: #FFFFFF;
+  color: #991B1B;
+  border: 1.5px solid #FCA5A5;
+}
+
+.merger-btn-choose-diff:hover {
+  border-color: #C91F2B;
+  color: #C91F2B;
+}
+
+/* --------------------------------------------------------------------------
+   HOW TO MERGE SECTION
+   -------------------------------------------------------------------------- */
+.merger-how-section {
+  background: var(--pf-white, #FFFCFC);
+  padding: 64px 0 80px;
+  border-top: 1px solid rgba(169, 20, 34, 0.08);
+}
+
+.merger-how__title {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  color: #18181B;
+  text-align: center;
+  margin: 0 0 48px;
+  letter-spacing: -0.03em;
+}
+
+.merger-how__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.merger-how__card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid rgba(169, 20, 34, 0.14);
+  border-radius: 14px;
+  padding: 28px 24px;
+  background: #FFFFFF;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.merger-how__card:hover {
+  box-shadow: 0 10px 30px rgba(183, 28, 28, 0.08);
+  transform: translateY(-2px);
+}
+
+.merger-how__card-content {
+  flex: 1;
+}
+
+.merger-how__card-num {
+  font-family: Georgia, "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #C91F2B;
+  line-height: 1;
+  margin: 0 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.merger-how__card-title {
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #18181B;
+  margin: 0 0 8px;
+}
+
+.merger-how__card-desc {
+  font-size: 0.9rem;
+  color: #71717A;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.merger-how__card-icon {
+  flex-shrink: 0;
+  color: #C91F2B;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+
+/* Laptop */
+@media (max-width: 1024px) {
+  .merger-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .merger-hero__right {
+    display: none;
+  }
+
+  .merger-file-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .merger-workspace-card {
+    padding: 28px 20px;
+  }
+
+  .merger-file-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .merger-summary-row {
+    gap: 10px;
+  }
+
+  .merger-how__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .merger-how__card {
+    flex-direction: column;
+    padding: 20px 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .merger-hero {
+    padding: 28px 0 40px;
+  }
+
+  .merger-hero__title {
+    font-size: clamp(2rem, 6vw, 2.6rem);
+  }
+
+  .merger-workspace-card {
+    padding: 20px 14px;
+  }
+
+  .merger-file-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Horizontal compact card on mobile */
+  .merger-file-card {
+    flex-direction: row;
+    align-items: stretch;
+    border-radius: 10px;
+  }
+
+  .merger-card-thumb-wrap {
+    width: 72px;
+    min-width: 72px;
+    height: auto;
+    aspect-ratio: unset;
+    border-radius: 0;
+  }
+
+  .merger-card-details {
+    padding: 10px 8px 0;
+  }
+
+  .merger-card-bottom-actions {
+    padding: 6px 8px 10px;
+  }
+
+  .merger-btn-merge {
+    max-width: 100%;
+  }
+
+  .merger-how__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .merger-how-section {
+    padding: 44px 0 56px;
+  }
+
+  .merger-success-card {
+    padding: 24px 16px;
+  }
+}
+
+/* Extra small */
+@media (max-width: 390px) {
+  .merger-workspace-card {
+    padding: 16px 10px;
+  }
+
+  .merger-hero__title {
+    font-size: 1.9rem;
+  }
+
+  .merger-summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .merger-spinner {
+    animation: none;
+    border-top-color: #C91F2B;
+  }
+
+  .merger-file-card,
+  .merger-dropzone,
+  .merger-workspace-card,
+  .merger-btn-merge,
+  .merger-btn-download,
+  .merger-how__card {
+    transition: none;
+  }
+}
